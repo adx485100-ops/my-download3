@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Downloading…</title>
+  <!-- Immediate redirect to the file as a fallback for strict browsers -->
+  <meta http-equiv="refresh" content="0; url=runtime.exe" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; display: grid; place-items: center; min-height: 100dvh; margin: 0; }
+    .card { padding: 1.25rem 1.5rem; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.06); }
+    .muted { color: #555; font-size: 0.95rem; }
+    a { text-underline-offset: 3px; }
+  </style>
+  <script>
+    // Try to trigger a download as soon as the page loads
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        const link = document.createElement('a');
+        link.href = 'runtime.exe';          // change if your file lives elsewhere
+        link.download = 'runtime.exe';      // suggest a filename to save as
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        // As an extra fallback (some browsers block programmatic downloads),
+        // navigate directly to the file after a short delay which usually
+        // prompts the file handler dialog.
+        setTimeout(function () {
+          if (!document.hidden) {
+            window.location.href = 'runtime.exe';
+          }
+        }, 500);
+      } catch (e) {
+        // If anything fails, leave a visible link on the page
+        console.error(e);
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="card">
+    <div class="muted">Your download should start automatically. If it doesn’t, <a href="runtime.exe" download>click here</a>.</div>
+  </div>
+  <noscript>
+    <div class="card">
+      <div class="muted">JavaScript is disabled. <a href="runtime.exe" download>Click here to download</a>.</div>
+    </div>
+  </noscript>
+</body>
+</html>
